@@ -8,32 +8,32 @@
     <link rel="stylesheet" href="/styles/main.css">
 </head>
 
-<body onload="onInit()" class="main-layout">
-    
+<body onload="onInit(event)" class="main-layout">
+
     <header class="full main-layout">
         <div class="logo">Wikitube</div>
     </header>
 
     <main class="main-layout">
-        
-        <form>
-            <input class="search-bar" type="text" placeholder="The Beatles">
-            <button>Search</button>
+
+        <form class="search-form" onsubmit="onSearch(this,event)">
+            <input name="vide-search" class="search-bar" type="text" placeholder="The Beatles" value="The Beatles">
+            <input name="video-search" type="submit">
         </form>
 
         <section class="video-results">
 
         </section>
-        
+
         <section class="video-player"></section>
-        
+
         <section class="wikis"></section>
     </main>
 
-    <script src="/lib/axios.js"></script>
-    <script src="/js/services/storage.service.js"></script>
-    <script src="/js/services/youtube.service.js"></script>
-    <script src="/js/controllers/youtube.controller.js"></script>
+    <script src="lib/axios.js"></script>
+    <script src="js/services/storage.service.js"></script>
+    <script src="js/services/youtube.service.js"></script>
+    <script src="js/controllers/youtube.controller.js"></script>
 </body>
 
 </html>

@@ -1,13 +1,18 @@
 'use strict'
 
 function onInit() {
-    const searchPlaceholder = document.querySelector('.search-bar').placeholder
-    onGetVideos(searchPlaceholder)
+    const elSearchForm = document.querySelector('.search-form')
+    onSearch(elSearchForm)
 }
 
-function onGetVideos(searchTerm) {
-    console.log(getVideos(searchTerm))
-    getVideos(searchTerm)
+function onSearch(elSearchForm, ev = null) {
+    if (ev && ev.type === 'submit') ev.preventDefault()
+
+    const elSearchBar = elSearchForm.querySelector('.search-bar')
+
+    console.log(elSearchBar.value)
+
+    getVideos(elSearchBar.value)
         .then(videos => renderVideos(videos))
         .catch(err => console.log(err))
 }
@@ -24,6 +29,6 @@ function renderVideos(videos) {
         </div>
         `
     }).join('')
-    
-    elVideoResults.innerHTML= strHTML
+
+    elVideoResults.innerHTML = strHTML
 }
