@@ -25,3 +25,11 @@ h2{
 h1{
     width: fit-content;
 }
+
+header{
+    margin-block-end: 40px;
+}
+
+.result-card{
+    width: 350px;
+}

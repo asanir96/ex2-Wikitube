@@ -19,16 +19,35 @@ function onSearch(elSearchForm, ev = null) {
 
 function renderVideos(videos) {
     const elVideoResults = document.querySelector('.video-results')
-    console.log(elVideoResults)
+
     const strHTML = videos.map(video => {
-        console.log(video)
         return `
         <div class="result-card">
-            <img src="" alt="">
-            <h2 class="result-title">${video.snippet.title}</h2>
+            <img src="${video.thumbnail.url}" alt=""/>
+            <h2 class="result-title">${video.title}</h2>
         </div>
         `
     }).join('')
 
     elVideoResults.innerHTML = strHTML
+
+ 
+    const videoURL = `https://www.youtube-nocookie.com/embed/${videos[0].id}`
+    renderVideoPlayer(videoURL)
+}
+
+function renderVideoPlayer(url) {
+    console.log('url',url)
+    console.log(document.querySelector('.embedded-yt'))
+    document.querySelector('.video-player').innerHTML =`
+        <iframe class="embedded-yt" 
+            width="420" 
+            height="315" 
+            src="${url}" 
+            title="YouTube video player"
+            referrerPolicy="strict-origin-when-cross-origin"
+>
+            </iframe>
+    `
+    
 }
