@@ -30,10 +30,9 @@
 
 .main-layout>.video-player{
     grid-column: 3/4;
+    grid-row: span 1;
 }
 
-.video-player>.embeded-yt{
-}
 
 .video-player>:not(.embeded-yt){
     font-size: 2rem;

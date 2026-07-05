@@ -4,12 +4,24 @@
     
     margin-block-end: 20px;
     padding: 1em;
-    background-color: rgb(235, 235, 235);
+    background-color: rgb(243, 243, 243);
     box-shadow: 
     1px 1px 1px rgb(199, 198, 198),
     -1px -1px 1px rgb(199, 198, 198);
 }
 
+.video-watch-btn:hover{
+    opacity: 0.6;
+    cursor: pointer;
+}
 .video-card>img{
     margin: auto;
+}
+
+.video-watch-btn{
+    width: fit-content;
+    justify-self: end;
+
+    color:red;
+    font-size: 2em;
 }

@@ -1,8 +1,10 @@
 @import url('/styles/base/reset.css');
 @import url('/styles/base/basics.css');
 @import url('/styles/base/layout.css');
+@import url('/styles/base/helpers.css');
 
 /* COMPONENTS */
 @import url('/styles/components/logo.css');
 @import url('/styles/components/search-form.css');
 @import url('/styles/components/video-card.css');
+@import url('/styles/components/video-player.css');
