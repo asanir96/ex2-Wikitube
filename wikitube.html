@@ -6,20 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wikitube</title>
     <link rel="stylesheet" href="/styles/main.css">
+    <script src="https://kit.fontawesome.com/3f74b84e42.js" crossorigin="anonymous"></script>
 </head>
 
 <body onload="onInit(event)" class="main-layout">
 
     <header class="full main-layout">
-        <div class="logo">Wikitube</div>
+        <div class="logo">
+            <i class="logo-icon fa-brands fa-wikipedia-w"></i>
+            <h1>Wikitube</h1>
+            <form class="search-form" onsubmit="onSearch(this,event)">
+                <input name="vide-search" class="search-bar" type="text" placeholder="The Beatles" value="The Beatles">
+                <input name="video-search" type="submit">
+            </form>
+        </div>
+
+
     </header>
 
-    <main class="main-layout">
+    <main class="main-layout full">
 
-        <form class="search-form" onsubmit="onSearch(this,event)">
-            <input name="vide-search" class="search-bar" type="text" placeholder="The Beatles" value="The Beatles">
-            <input name="video-search" type="submit">
-        </form>
+
 
         <section class="video-results">
 
