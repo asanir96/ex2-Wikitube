@@ -8,7 +8,7 @@ function getVideos(searchTerm) {
     if (gCache[searchTerm]) {
         console.log('Retreiving from cache')
 
-        const structuredData = _structureResults(gCache[searchTerm])
+        const structuredData = _structureVideoData(gCache[searchTerm])
         return Promise.resolve(structuredData)
     }
 
@@ -19,7 +19,7 @@ function getVideos(searchTerm) {
     return axios.get(youtubeURL)
         .then(res => {
             const data = _filterResults(res)
-            const structuredData = _structureResults(res.data.items)
+            const structuredData = _structureVideoData(res.data.items)
 
             gCache[searchTerm] = data
             saveToStorage(STORAGE_KEY, gCache)
@@ -36,7 +36,7 @@ function _filterResults(res) {
     return res.data.items.filter(video => video.id.kind === 'youtube#video')
 }
 
-function _structureResults(videos) {
+function _structureVideoData(videos) {
     console.log(videos)
     const structuredVideos = videos.map(video => {
         return {

@@ -21,26 +21,28 @@
 
     <main class="main-layout full">
         <form class="search-form" onsubmit="onSearch(this,event)">
-            <input name="vide-search" class="search-bar" type="text" placeholder="The Beatles" value="The Beatles">
-            <input name="video-search" type="submit">
+            <input name="vide-search" class="search-bar" type="text" placeholder="Harry Potter" value="Harry Potter">
+            <input name="video-search" type="submit" value="search">
         </form>
 
         <section class="video-results"></section>
 
         <section class="video-player position-relative">
-            <i class="fa-brands fa-youtube"></i>
             <iframe class="embedded-yt" width="420" height="315" src="">
             </iframe>
         </section>
 
-        <section class="wikis"></section>
+        <section class="wiki-results"></section>
 
     </main>
 
     <script src="lib/axios.js"></script>
     <script src="js/services/storage.service.js"></script>
     <script src="js/services/youtube.service.js"></script>
+    <script src="js/services/wikipedia.service.js"></script>
     <script src="js/controllers/youtube.controller.js"></script>
+    <script src="js/controllers/wiki.controller.js"></script>
+    <script src="js/index.js"></script>
 </body>
 
 </html>
