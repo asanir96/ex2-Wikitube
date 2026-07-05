@@ -11,8 +11,6 @@
     grid-column: 2/4;
 }
 
-
-
 .main-layout>.logo{
         grid-column: 2;
 
@@ -21,7 +19,7 @@
 .main-layout .search-form{
     display: grid;
     grid-auto-flow: column;
-    grid-column: 3;
+    grid-column: 2;
     align-self: center;
 }
 
@@ -41,3 +39,6 @@
     font-size: 2rem;
 }
 
+.video-cards-layout{
+    column-width: 350px;
+}

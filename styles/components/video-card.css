@@ -1,0 +1,15 @@
+.video-card{
+    display: grid;
+    width: 320px;
+    
+    margin-block-end: 20px;
+    padding: 1em;
+    background-color: rgb(235, 235, 235);
+    box-shadow: 
+    1px 1px 1px rgb(199, 198, 198),
+    -1px -1px 1px rgb(199, 198, 198);
+}
+
+.video-card>img{
+    margin: auto;
+}

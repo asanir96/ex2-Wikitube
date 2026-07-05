@@ -22,9 +22,9 @@ function renderVideos(videos) {
 
     const strHTML = videos.map(video => {
         return `
-        <div class="result-card">
+        <div class="video-card">
             <img src="${video.thumbnail.url}" alt=""/>
-            <h2 class="result-title">${video.title}</h2>
+            <h2 class="video-title">${video.title}</h2>
         </div>
         `
     }).join('')
