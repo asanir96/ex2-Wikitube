@@ -1,7 +1,10 @@
 h2{
-    font-size: 1rem;
+    font-size: 0.8rem;
 }
 
+body{
+    margin-inline:0;
+}
 
 h1{
     width: fit-content;
@@ -12,7 +15,10 @@ header{
 }
 
 
-.video-results{
+.data-results{
+    margin: auto;
+    padding:10px;
     height: 400px;
     overflow: scroll;
+    border-block-start: 1px solid rgb(185, 185, 185);
 }

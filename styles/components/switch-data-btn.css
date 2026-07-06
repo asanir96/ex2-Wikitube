@@ -1,0 +1,12 @@
+.switch-data-btn{
+    grid-row: 3;
+    width: fit-content;
+
+    margin-block-end: 20px;
+    border:1px solid rgb(206, 205, 205);
+    border-radius:5px;     
+}
+
+.switch-data-btn:not(:first-of-type)>*{
+    color: red;
+}

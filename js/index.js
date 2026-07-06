@@ -15,3 +15,14 @@ function onSearch(elSearchForm, ev = null) {
     searchWikis(elSearchBar.value)
 
 }
+
+function onSwitchData(data){
+    const elVideoResults = document.querySelector('.video-results')
+    const elWikiResults = document.querySelector('.wiki-results')
+    
+    elVideoResults.classList.toggle('hidden')
+    elWikiResults.classList.toggle('hidden')
+    
+    const elSwitchDataBtns = document.querySelectorAll('.switch-data-btn')
+    elSwitchDataBtns.forEach(btn=>btn.classList.toggle('non-selected'))
+}

@@ -1,27 +1,31 @@
-.video-card{
+.data-card {
     display: grid;
-    width: 320px;
-    
+    grid-template-columns: 1fr 1fr;
+    width: 90%;
+
+    margin-inline: auto;
     margin-block-end: 20px;
     padding: 1em;
     border-radius: 5px;
-    box-shadow: 
-    1px 1px 1px rgb(199, 198, 198),
-    -1px -1px 1px rgb(199, 198, 198);
+    box-shadow:
+        1px 1px 1px rgb(199, 198, 198),
+        -1px -1px 1px rgb(199, 198, 198);
 }
 
-.video-watch-btn:hover{
+.video-watch-btn:hover {
     opacity: 0.6;
     cursor: pointer;
 }
-.video-card>img{
+
+.video-card>img {
     margin: auto;
+    grid-row: 1/3;
 }
 
-.video-watch-btn{
+.video-watch-btn {
     width: fit-content;
     justify-self: end;
 
-    color:red;
+    color: red;
     font-size: 2em;
 }

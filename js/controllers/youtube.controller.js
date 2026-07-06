@@ -11,7 +11,7 @@ function renderVideos(videos) {
 
     const strHTML = videos.map(video => {
         return `
-        <div class="video-card" >
+        <div class="data-card video-card" >
             
             <img src="${video.thumbnail.default.url}" alt=""/>
             

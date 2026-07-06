@@ -8,3 +8,15 @@
     position: relative;
 
 }
+
+.hidden{
+    display: none;
+}
+
+.selected{
+    opacity: 1;
+}
+
+.non-selected{
+    opacity: 0.4;
+}
