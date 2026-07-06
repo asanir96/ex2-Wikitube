@@ -19,7 +19,7 @@ function getVideos(searchTerm) {
     return axios.get(youtubeURL)
         .then(res => {
             const data = _filterResults(res)
-            const structuredData = _structureVideoData(res.data.items)
+            const structuredData = _structureVideoData(data)
 
             gCache[searchTerm] = data
             saveToStorage(STORAGE_KEY, gCache)
@@ -41,7 +41,7 @@ function _structureVideoData(videos) {
     const structuredVideos = videos.map(video => {
         return {
             id: video.id.videoId,
-            thumbnail: video.snippet.thumbnails.medium,
+            thumbnail: video.snippet.thumbnails,
             title: video.snippet.title
         }
     })
