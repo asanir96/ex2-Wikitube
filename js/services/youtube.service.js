@@ -2,17 +2,20 @@
 
 const API_KEY = 'AIzaSyDWGkvh-yZPK2RpyKxk856okHYZU2M3rBk'
 const STORAGE_KEY = 'YT_videos'
-var gCache = loadFromStorage(STORAGE_KEY) || {}
+var gVideoCache
 
 function getVideos(searchTerm) {
-    if (gCache[searchTerm]) {
+    gVideoCache = loadFromStorage(STORAGE_KEY) || {}
+    
+    if (gVideoCache[searchTerm]) {
         console.log('Retreiving from cache')
 
-        const structuredData = _structureVideoData(gCache[searchTerm])
+        const structuredData = _structureVideoData(gVideoCache[searchTerm])
         return Promise.resolve(structuredData)
     }
 
     console.log('Retreiving from network')
+    
     const youtubeURL = `
     https://www.googleapis.com/youtube/v3/search?part=snippet&videoEmbeddable=true&type=video&key=${API_KEY}&q=${searchTerm}`
 
@@ -21,8 +24,8 @@ function getVideos(searchTerm) {
             const data = _filterResults(res)
             const structuredData = _structureVideoData(data)
 
-            gCache[searchTerm] = data
-            saveToStorage(STORAGE_KEY, gCache)
+            gVideoCache[searchTerm] = data
+            saveToStorage(STORAGE_KEY, gVideoCache)
 
             return structuredData
         })
@@ -48,9 +51,4 @@ function _structureVideoData(videos) {
     console.log(structuredVideos)
     return structuredVideos
 
-}
-
-
-function _cacheSearch(searchTerm) {
-    gCache
 }

@@ -1,30 +1,25 @@
 'use strict'
 
 const url = 'https://en.wikipedia.org/w/api.php?origin=*&action=query&list=search&srsearch=beatles&format=json'
-const WIKI_API_KEY = 'wiki_entries'
-var gCache = loadFromStorage(WIKI_API_KEY) || {}
+const WIKI_STORAGE_KEY = 'wiki_entries'
+var gWikiCache = loadFromStorage(WIKI_STORAGE_KEY) || {}
 
 function getWikis(searchTerm) {
-    if (gCache[searchTerm]) {
+    if (gWikiCache[searchTerm]) {
         console.log('Retreiving from cache')
 
-        const structuredData = _structureVideoData(gCache[searchTerm])
+        const structuredData = _structureVideoData(gWikiCache[searchTerm])
         return Promise.resolve(structuredData)
     }
 
     console.log('Retreiving from network')
     const wikipediaURL = `
-https://en.wikipedia.org/w/api.php?origin=*&action=query&list=search&srsearch=${searchTerm}&format=json`
+https://en.wikipedia.org/w/api.php?origin=*&action=query&list=search&srsearch=${searchTerm}&format=json
+`
 
     return axios.get(wikipediaURL)
         .then(res => {
-            // const data = _filterResults(res)
-            const structuredData = _structureWikiData(res.data.query.search)
-            console.log(res)
-            // gCache[searchTerm] = data
-            // saveToStorage(STORAGE_KEY, gCache)
-
-            return structuredData
+            return _structureWikiData(res.data.query.search)
         })
         .catch(err => {
             console.log(err)
@@ -34,14 +29,14 @@ https://en.wikipedia.org/w/api.php?origin=*&action=query&list=search&srsearch=${
 
 
 function _structureWikiData(entries) {
-    console.log(entries)
     const structuredWiki = entries.map(entry => {
         return {
+            pageId: entry.pageid,
             title: entry.title,
-            snippet:entry.snippet
+            snippet: entry.snippet,
+            url: `https://en.wikipedia.org/wiki/${entry.title.replaceAll(' ','_')}`
         }
     })
-    console.log(structuredWiki)
     return structuredWiki
 
 }

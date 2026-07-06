@@ -13,7 +13,7 @@ function renderVideos(videos) {
         return `
         <div class="video-card" >
             
-            <img src="${video.thumbnail.url}" alt=""/>
+            <img src="${video.thumbnail.default.url}" alt=""/>
             
             <h2 class="video-title">${video.title}</h2>
             
@@ -39,10 +39,12 @@ function renderVideoPlayer(url) {
         <img class="loader position-absolute" src="/imgs/loader.svg" alt="">
 
         <iframe onload="adjustDisplay('loaded')" class="embedded-yt opacity-hidden" 
-            width="420" 
+            width="100%" 
             height="315" 
             src="${url}" 
             title="YouTube video player"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
             referrerPolicy="strict-origin-when-cross-origin">
         </iframe>
     `

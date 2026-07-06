@@ -12,11 +12,11 @@ function renderWikis(entries) {
 
     const strHTML = entries.map(entry => {
         return `
-        <div class="wiki-card" >            
+        <div class="wiki-card" id="page-${entry.pageId}>
+                
             <h2 class="video-title">${entry.title}</h2>
-            
-            <p>${entry.snippet}</p>
-
+            <p>${entry.snippet}...<a href="${entry.url}">Keep Reading</a></p>
+        
         </div>
         `
     }).join('')
