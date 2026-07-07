@@ -14,11 +14,18 @@ header{
     margin-block-end: 40px;
 }
 
-
+h2{
+     overflow: hidden;  
+    text-overflow: ellipsis;
+}
 .data-results{
     margin: auto;
     padding:10px;
     height: 400px;
-    overflow: scroll;
+    overflow-y: scroll;
     border-block-start: 1px solid rgb(185, 185, 185);
+}
+
+.video-thumbnail-medium{
+    display: none;
 }

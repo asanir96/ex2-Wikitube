@@ -41,6 +41,21 @@
     grid-column: 2;
 }
 
+.video-card-layout {
+    display: grid;
+    grid-template-columns: minmax(1rem,1fr) 120px minmax(1rem,1fr);
+        row-gap: 0.5em;
+
+}
+
+.video-card-layout>img{
+    align-self: start;
+}
+
+.video-card-layout>*{
+    grid-column: 2;
+}
+
 .switch-data-btn:nth-last-of-type(2) {
     justify-self: end;
 }
@@ -50,5 +65,4 @@
 }
 
 .video-cards-layout {
-    column-width: 350px;
-}
+width: 90%;}

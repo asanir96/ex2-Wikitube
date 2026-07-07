@@ -1,0 +1,89 @@
+@media (min-width:400px) {
+    .video-card-layout {
+        grid-template-columns: min-content minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+        column-gap: 0.5em;
+    }
+
+    .video-card-layout>* {
+        grid-column: unset;
+    }
+
+
+}
+
+@media (min-width:600px) {
+        .video-player>.embedded-big{
+        display: block;
+    }
+    .video-player>.embedded-small{
+        display: block;
+    }
+
+    .video-card-layout {
+        grid-template-columns: 1fr minmax(0,1fr);
+        align-items: start;
+        column-gap: 0.5em;
+    }
+
+    .video-card-layout>* {
+        grid-column: unset;
+
+    }
+    .video-card-layout>img {
+        grid-column: 1;
+        grid-row: 1/3;
+
+    }
+
+        .video-thumbnail-medium {
+        display: block;
+    }
+
+    .video-thumbnail-default {
+        display: none;
+    }
+
+    .video-watch-btn{
+        align-self: end;
+        justify-self: end;
+    }
+}
+
+@media (min-width:1080px) {
+
+
+    .main-layout {
+        grid-template-columns: minmax(1em, 1fr) 45% 45% minmax(1em, 1fr);
+    }
+
+    .main-layout>.video-results {
+        grid-column: 2;
+        grid-row: 2/4;
+    }
+
+    .main-layout>.wiki-results {
+        grid-column: 3;
+        grid-row: 3/4;
+    }
+
+    .main-layout>.video-player {
+        grid-column: 3;
+    }
+
+
+
+
+    .switch-data-btn {
+        display: none;
+    }
+
+    .wiki-results {
+        display: block;
+    }
+
+
+    .video-results {
+        height: 100%;
+    }
+}

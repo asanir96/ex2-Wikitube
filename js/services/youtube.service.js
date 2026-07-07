@@ -21,6 +21,7 @@ function getVideos(searchTerm) {
 
     return axios.get(youtubeURL)
         .then(res => {
+            console.log(res)
             const data = _filterResults(res)
             const structuredData = _structureVideoData(data)
 

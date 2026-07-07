@@ -1,4 +1,5 @@
 'use strict'
+var gCurrVideoUrl
 
 function searchVideos(searchTerm) {
     getVideos(searchTerm)
@@ -11,14 +12,16 @@ function renderVideos(videos) {
 
     const strHTML = videos.map(video => {
         return `
-        <div class="data-card video-card" >
+        <div class="data-card video-card video-card-layout" >
             
-            <img src="${video.thumbnail.default.url}" alt=""/>
+            <img class="video-thumbnail-default" src="${video.thumbnail.default.url}" alt=""/>
+            <img class="video-thumbnail-medium" src="${video.thumbnail.medium.url}" alt=""/>
             
             <h2 class="video-title">${video.title}</h2>
             
             <button class="video-watch-btn" onclick="onSelectVideo('${video.id}')">
-                <i class="fa-brands fa-youtube"></i>
+            Watch
+                <i class="icon fa-solid fa-play"></i>
             </button>
 
         </div>
@@ -28,8 +31,9 @@ function renderVideos(videos) {
     elVideoResults.innerHTML = strHTML
 
 
-    const videoURL = `https://www.youtube-nocookie.com/embed/${videos[0].id}`
-    renderVideoPlayer(videoURL)
+    gCurrVideoUrl = `https://www.youtube-nocookie.com/embed/${videos[0].id}`
+    // const videoURL = `https://www.youtube-nocookie.com/embed/${videos[0].id}`
+    renderVideoPlayer(gCurrVideoUrl)
 }
 
 function renderVideoPlayer(url) {
@@ -38,9 +42,9 @@ function renderVideoPlayer(url) {
     document.querySelector('.video-player').innerHTML = `
         <img class="loader position-absolute" src="/imgs/loader.svg" alt="">
 
-        <iframe onload="adjustDisplay('loaded')" class="embedded-yt opacity-hidden" 
-            width="100%" 
-            height="315" 
+        <iframe class="embedded-yt opacity-hidden" onload="adjustDisplay('loaded')"  
+            width="${window.innerWidth <= 550 ? 320 : 420}" 
+            height="${window.innerWidth <= 550 ? 240 : 315}" 
             src="${url}" 
             title="YouTube video player"
             allow="autoplay; encrypted-media"
